@@ -120,36 +120,11 @@ html:not(.theme-ready) * { transition: none !important; }
 [data-theme="light"] .icon-moon { display: none; }
 [data-theme="light"] .icon-sun  { display: block; }
 
-/* ── Language toggle ── */
-html[lang="de"] [data-lang="en"],
-html[lang="en"] [data-lang="de"] { display: none !important; }
-
 .nav-actions {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-
-.lang-toggle {
-  background: none;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 6px 10px;
-  cursor: pointer;
-  color: var(--text-muted);
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 500;
-  line-height: 18px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  transition: color var(--transition), border-color var(--transition);
-}
-.lang-toggle:hover { border-color: rgba(var(--accent-rgb),0.35); }
-.lang-sep { opacity: 0.4; }
-html[lang="de"] .lang-opt-de,
-html[lang="en"] .lang-opt-en { color: var(--accent-2); font-weight: 700; }
 
 html { scroll-behavior: smooth; font-size: 16px; }
 
@@ -324,7 +299,8 @@ ul { list-style: none; }
 
 /* ── Hero ── */
 .hero {
-  min-height: 85vh;
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   padding: calc(var(--nav-h) + 40px) 24px 40px;
@@ -840,28 +816,6 @@ ul { list-style: none; }
   .skill-card { aspect-ratio: auto; }
 
   .hero-image-wrapper { width: 240px; }
-}
-
-/* ── Work-in-progress card ── */
-.project-placeholder { cursor: default; }
-.project-placeholder:hover {
-  transform: none;
-  box-shadow: none;
-  border-color: var(--border);
-}
-.project-placeholder:hover .project-title { color: inherit; }
-
-/* ── Placeholder Badge ── */
-.project-placeholder-badge {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  background: rgba(128,128,128,0.12);
-  border: 1px dashed rgba(128,128,128,0.35);
-  padding: 3px 10px;
-  border-radius: 100px;
 }
 
 /* ── Case Study Label Variant ── */

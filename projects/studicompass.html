@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <script src="../init.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudiCompass — Lucas Strubel</title>
+  <meta name="description" content="A clickable prototype website for students at TH Mannheim: study progress and the consequences of a decision before you make it. User research, three rounds of revision, real examination rules and a real Moodle connection. React, TypeScript, Vite." />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="canonical" href="https://lucasstrubel.me/projects/studicompass.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Lucas Strubel" />
+  <meta property="og:title" content="StudiCompass — Case Study by Lucas Strubel" />
+  <meta property="og:description" content="A clickable prototype website for students at TH Mannheim: study progress and the consequences of a decision before you make it. User research, three rounds of revision, real examination rules and a real Moodle connection. React, TypeScript, Vite." />
+  <meta property="og:url" content="https://lucasstrubel.me/projects/studicompass.html" />
+  <meta property="og:image" content="https://lucasstrubel.me/assets/studicompass/uebersicht.jpg" />
+  <meta property="og:image:width" content="2160" />
+  <meta property="og:image:height" content="1350" />
+  <meta property="og:image:alt" content="Overview of the StudiCompass prototype with study progress and ECTS course line" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body class="cs-page">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">LS</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <div class="container">
+
+      <!-- Back link -->
+      <a href="../index.html#projects" class="cs-back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span>Back to Projects</span>
+      </a>
+
+      <!-- Hero image -->
+      <div class="cs-hero cs-hero--fit">
+        <img src="../assets/studicompass/uebersicht.jpg" width="2160" height="1350" fetchpriority="high"
+          alt="StudiCompass overview showing study progress of 45 out of 210 ECTS, the ECTS course line, the next deadline and new items in the inbox" />
+      </div>
+
+      <!-- Meta -->
+      <div class="cs-meta">
+        <div class="cs-meta-top">
+          <span class="project-label project-label--case">UX Design</span>
+        </div>
+        <h1 class="cs-title">StudiCompass</h1>
+        <p class="cs-subtitle">From user research to a clickable prototype with a real Moodle connection</p>
+        <div class="cs-tags">
+          <span>React</span>
+          <span>TypeScript</span>
+          <span>Vite</span>
+          <span>Tailwind CSS</span>
+          <span>shadcn/ui</span>
+          <span>Zustand</span>
+          <span>Vitest</span>
+          <span>Playwright</span>
+          <span>Moodle Web Services</span>
+          <span>Vercel</span>
+        </div>
+        <div class="cs-links">
+          <a href="https://github.com/lucasstrubel/studicompass" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            <span>Source on GitHub</span>
+          </a>
+          <a href="https://studicompass-six.vercel.app" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>Live demo</span>
+          </a>
+          <a href="https://studicompass-six.vercel.app/praesentation/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <span>Project slides (German)</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="cs-divider"></div>
+
+      <div class="cs-body">
+
+        <section class="cs-section">
+          <h2>Overview</h2>
+          <p>
+            StudiCompass is a clickable high-fidelity prototype of a website for students at
+            TH Mannheim. It brings the university's channels together — exam portal, Moodle,
+            university mail and website — shows where you stand in your degree, and makes visible
+            what a decision such as withdrawing from an exam means for the semesters ahead,
+            <em>before</em> you make it.
+          </p>
+          <p>
+            It was created in the <strong>Software Engineering 2</strong> module at
+            <strong>TH Mannheim</strong> (winter semester 2026/27) as a project of a group of four.
+            Research and concept were teamwork: interviews, survey, persona and story map came out
+            of the group. I built the prototype with Claude Code, and after the exam I connected it
+            to Moodle and added a local bridge for university mail on my own. Development ended in
+            November 2026 with version 1.1.0; the demo stays online and runs in the browser without
+            a login.
+          </p>
+          <div class="cs-highlight">
+            <p>
+              Five interviews and a survey with eight participants, three rounds of revision, rules
+              taken from the actual examination regulations, two real interfaces (Moodle, and
+              university mail through a local bridge), and an automated accessibility check against
+              WCAG 2.1 A and AA.
+            </p>
+          </div>
+        </section>
+
+        <section class="cs-section">
+          <h2>The Problem</h2>
+          <p>
+            Niklas, our persona, is in his third semester of business informatics and works
+            15 hours a week. The evening before the withdrawal deadline he feels unprepared for
+            Programming 2 and withdraws — the module comes round again next semester anyway. What no
+            system shows him: without that exam he is missing the intermediate examination
+            (<em>Bachelorvorprüfung</em>), the business informatics project requires it, and the
+            project only runs in summer. His graduation slips by a semester.
+          </p>
+          <p>
+            <strong>Research turned the brief around.</strong> We assumed that students miss
+            deadlines — eight out of eight survey participants never had. What they lack is an
+            overview of their own progress (four of eight barely know how many ECTS they are still
+            missing) and of the consequences of special rules.
+          </p>
+        </section>
+
+        <section class="cs-section">
+          <h2>Research &amp; Concept</h2>
+          <p>We followed the Double Diamond, and each phase ended in a decision:</p>
+          <ul>
+            <li><strong>Discover:</strong> stakeholder analysis, five interviews (three with TH Mannheim students) and a survey. Your own study progress becomes the centre of the overview — not a calendar.</li>
+            <li><strong>Define:</strong> persona, context of use and value proposition canvas. The problem statement: consequences only become visible when it is too late. Plus a design rule that shapes the whole prototype: <strong>warn only when a special rule applies.</strong> Blanket warnings on every withdrawal are not backed by the research and wear off.</li>
+            <li><strong>Develop:</strong> user story map, UX flow chart, moodboard and hand-drawn wireframes. One core flow is built completely — overview → consequence check → simulated withdrawal → back to the overview → undo. Everything else was prioritised or parked, including real interfaces, a real language model and push notifications.</li>
+          </ul>
+          <p>
+            The prototype strategy: clickable in breadth, really calculated at the core. Study
+            progress, rule checks and the consequence check compute for real; the university systems,
+            the assistant and the withdrawal are simulated. Since six of eight organise their studies
+            on a laptop, the layout is desktop first, with the core flow still usable in a narrow
+            phone browser.
+          </p>
+          <figure class="cs-figure">
+            <img src="../assets/studicompass/folgen-check.jpg" width="2160" height="1350" alt="StudiCompass consequence check for Programming 2 comparing three options in a table" loading="lazy" />
+            <figcaption>
+              The consequence check for Programming 2: attend and pass, attend and fail, or withdraw —
+              side by side with ECTS, status, project semester and expected graduation. Interface in
+              German; all data is made up.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="cs-section">
+          <h2>What the Prototype Shows</h2>
+          <ul>
+            <li><strong>Consequence check.</strong> Before withdrawing, “attend” and “withdraw” sit side by side: ECTS, status, milestones, expected graduation. Every consequence names its rule and where it comes from. Both options carry the same weight — the prototype informs, it does not steer. The withdrawal is simulated and can be undone.</li>
+            <li><strong>Assistant with sources.</strong> Questions about the examination regulations get a short answer in plain language, a line on what it means for you based on your current progress, the source and the responsible office. If there is no clear rule, it says so and prepares an enquiry. The answers come from a prepared catalogue, not a language model, so nothing is made up.</li>
+            <li><strong>Around it:</strong> a study plan with what-if scenarios (also by drag and drop), deadlines as a list and a calendar with ICS export, one inbox for all channels, modules and grades, and an onboarding with a product tour.</li>
+          </ul>
+          <figure class="cs-figure">
+            <img src="../assets/studicompass/assistent.jpg" width="2160" height="1350" alt="StudiCompass assistant answering what happens if Programming 2 is postponed" loading="lazy" />
+            <figcaption>
+              The assistant on “What happens if I postpone Programming 2?”: a personal line, the
+              responsible offices and the sources. In the prototype the answers are prepared in
+              advance, not generated.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="cs-section">
+          <h2>Three Rounds of Revision</h2>
+          <ul>
+            <li><strong>Team test.</strong> All four of us tested every feature individually, plus an inspection against the design principles of Apple's Human Interface Guidelines: 23 findings, 22 implemented, one deliberately parked. Feedback had to be weighed against research — the team wanted a calendar, but deadlines were the weakest pain point. So the calendar became a second view under deadlines, not part of the overview.</li>
+            <li><strong>An identity of its own.</strong> The feedback: too busy, no identity, dated colours. The new design, “Kurs” (course), uses graphite and mandarin. Its signature is the course line, borrowed from an orienteering map: a triangle for the start, numbered circles for the semesters, a double circle for graduation. At the same time a lot went: less text, no boxes within boxes.</li>
+            <li><strong>Real rules.</strong> Until then the regulations and modules were invented. Since then the rules come from the TH Mannheim Bachelor's examination regulations and cite their section; the modules come from the programme's module handbook. The lesson: whether a withdrawal is harmless depends not on the module but on the rule behind it.</li>
+          </ul>
+          <p>
+            The prototype was presented on 13 November 2026 and passed; that state is version 1.0.0.
+          </p>
+        </section>
+
+        <section class="cs-section">
+          <h2>Connecting Moodle</h2>
+          <p>
+            The feedback after the presentation raised the next question: does the concept hold up
+            with a real interface, and can Moodle serve as the backend? I answered it on my own after
+            the exam — first a spike, then small steps, each decision recorded as an architecture
+            decision record.
+          </p>
+          <ul>
+            <li><strong>Own sandbox instead of the university's Moodle.</strong> A Moodle with sample courses in Docker: there I can play the lecturer, test automatically, and it holds no real people's data.</li>
+            <li><strong>No server of its own.</strong> The browser calls Moodle's web services directly; everything the prototype needs is readable with a student's access token.</li>
+            <li><strong>“New in Moodle”.</strong> When a lecturer uploads a file, Moodle reports exactly that change — the prototype shows it at the module, in the inbox and on the bell.</li>
+            <li><strong>Suggest, don't decide.</strong> Moodle knows whether an assignment was submitted, not whether it counts as a coursework requirement. So the prototype suggests the status and the student confirms it — the same rule as in the concept: inform, don't steer.</li>
+          </ul>
+          <figure class="cs-figure">
+            <img src="../assets/studicompass/neu-in-moodle.jpg" width="1620" height="1336" alt="Moodle section of a module with a newly uploaded lecture file and the list of submissions" loading="lazy" />
+            <figcaption>
+              Module detail for Programming 2: under “New in Moodle” the lecture file that was just
+              uploaded, below it the course content with files and submission status — here from the
+              recording of the sandbox.
+            </figcaption>
+          </figure>
+          <p>
+            <strong>Real, without losing the demo.</strong> The public demo had to keep running without
+            a server and at no cost. So the Moodle channel has three data modes: sample data, a
+            recording of real responses in two states (before and after the lecturer's changes), and a
+            connected Moodle. The recording runs through the same code as the live connection, and
+            GitHub Actions tests that code against a real Moodle 4.5 built as a container.
+          </p>
+          <p>
+            <strong>A bridge where the browser can't go.</strong> A browser doesn't speak IMAP. For
+            university mail I built a small, stateless bridge: it stores nothing, only reads, and
+            knows the university's mail server as its only target. Because it receives the university
+            password, it runs only on your own machine, never in the public demo. The exam portal was
+            meant to follow the same path, but it was unreachable during implementation — only the
+            parts that could be built without it are in place.
+          </p>
+          <figure class="cs-figure">
+            <img src="../assets/studicompass/pruefungsvorleistungen.jpg" width="1620" height="1494" alt="List of coursework requirements with status, deadlines, planned hours and sub-steps" loading="lazy" />
+            <figcaption>
+              Coursework requirements for one module: four of six completed, the next one planned
+              with four hours and two sub-steps. Moodle reports “submitted”; whether it counts is
+              confirmed by hand.
+            </figcaption>
+          </figure>
+        </section>
+
+        <section class="cs-section">
+          <h2>Tech Stack</h2>
+          <ul>
+            <li><strong>Vite, React, TypeScript (strict) and React Router</strong> — a single-page website, deployed to Vercel on every merge to <code>main</code>.</li>
+            <li><strong>Domain logic as plain TypeScript</strong> — ECTS, status, forecast and consequences live in <code>src/domain/</code> without any UI, and are fully unit-tested.</li>
+            <li><strong>Zustand with one service interface per channel</strong> — the interface reads only through store selectors, and every channel has a mock. Swapping the mock for the real Moodle changes nothing above it.</li>
+            <li><strong>zod</strong> — every Moodle response is validated and unknown fields are dropped.</li>
+            <li><strong>Tailwind CSS and shadcn/ui</strong> — components use design tokens only, no hex values; a test checks the minimum contrasts.</li>
+            <li><strong>Vitest, Testing Library, Playwright and axe</strong> — unit tests, end-to-end tests of the core flow with the mouse and with the keyboard only, and an accessibility check against WCAG 2.1 A and AA on desktop and at 390 px.</li>
+            <li><strong>GitHub Actions, CodeQL and a Content Security Policy</strong> — a check gate on every pull request.</li>
+          </ul>
+        </section>
+
+        <section class="cs-section">
+          <h2>What I Learned</h2>
+          <p>
+            <strong>Research beats assumptions.</strong> We set out to fix missed deadlines, and the
+            survey showed nobody missed them. Without it, the overview would have been a calendar.
+          </p>
+          <p>
+            <strong>Informing is a design decision.</strong> Warnings only where a special rule
+            applies, both options with equal weight, a source for every statement — trust comes from
+            restraint, not from more alerts.
+          </p>
+          <p>
+            <strong>Feedback has to be weighed, not just collected.</strong> The team's wish for a
+            calendar was legitimate, but the research ranked deadlines lowest. It got a place, just not
+            the main one.
+          </p>
+          <p>
+            <strong>The browser test finds what reading doesn't.</strong> Two bugs in the Moodle
+            connection — a recording that reset after a reload while the detected changes stayed, and
+            a library generating code at runtime under the Content Security Policy — only surfaced in
+            end-to-end tests in a real browser.
+          </p>
+        </section>
+
+        <section class="cs-section">
+          <h2>Built with Claude Code</h2>
+          <p>
+            Most of the code was written by Claude Code, in the early phases together with Codex as a
+            second model for cross-checking. The concept came from the team's research; the decisions
+            on the build and the acceptance of every change were mine. The rules the AI-assisted
+            development follows — architecture, design tokens, wording — are public in the
+            repository's <code>CLAUDE.md</code>.
+          </p>
+          <p>
+            Every change went through the same gate before its pull request: type check, linting,
+            unit tests and build, plus end-to-end tests of the core flow. One branch and one pull
+            request per change; <code>main</code> was always deployable and published automatically.
+          </p>
+        </section>
+
+        <section class="cs-section">
+          <h2>Status and Limits</h2>
+          <p>
+            Development is finished; version 1.1.0 is the final state. The question from the
+            presentation is answered: the concept holds up with a real interface. What remains open
+            is the question only outsiders can answer — whether students who don't know the prototype
+            make better decisions with the consequence check.
+          </p>
+          <ul>
+            <li><strong>Only the team tested.</strong> A usability test with independent students did not happen, and nothing was measured. Automated checks cover only what a machine can check, such as accessibility with axe.</li>
+            <li><strong>Small sample.</strong> Five interviews and eight survey responses show tendencies, not representative results.</li>
+            <li><strong>Two real interfaces out of four, one of them local only.</strong> Moodle is tested against my own sandbox; whether a university's Moodle grants access is up to the university. The exam portal and the website are simulated.</li>
+            <li><strong>The assistant is not a language model.</strong> It matches questions to a prepared catalogue.</li>
+          </ul>
+          <p>
+            StudiCompass is a student project, not an official service of TH Mannheim. All personal
+            data in the prototype is made up.
+          </p>
+        </section>
+
+      </div><!-- /cs-body -->
+
+
+      <!-- Bottom navigation -->
+      <div class="cs-nav">
+        <a href="../index.html#projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>All Projects</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p><span>Designed &amp; built by Lucas Strubel</span> &mdash; <span id="year"></span></p>
+    </div>
+  </footer>
+
+  <script src="../theme.js"></script>
+  <script src="../script.js"></script>
+
+</body>
+</html>
