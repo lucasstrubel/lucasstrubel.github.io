@@ -7,14 +7,14 @@
   <script src="../init.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Faktura — Lucas Strubel</title>
-  <meta name="description" content="Local desktop invoicing with EN 16931 e-invoicing, designed around GoBD principles: from a university project at TH Mannheim to a shippable application. Java 21, Spring Boot, JavaFX, SQLite." />
+  <meta name="description" content="Local desktop invoicing with EN 16931 e-invoicing, designed around GoBD principles: from a university project at TH Mannheim to a shippable application. Java 25, Spring Boot, JavaFX, SQLite." />
   <link rel="icon" type="image/png" href="../favicon.png" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <link rel="canonical" href="https://lucasstrubel.me/projects/faktura.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Lucas Strubel" />
   <meta property="og:title" content="Faktura — Case Study by Lucas Strubel" />
-  <meta property="og:description" content="Local desktop invoicing with EN 16931 e-invoicing, designed around GoBD principles: from a university project at TH Mannheim to a shippable application. Java 21, Spring Boot, JavaFX, SQLite." />
+  <meta property="og:description" content="Local desktop invoicing with EN 16931 e-invoicing, designed around GoBD principles: from a university project at TH Mannheim to a shippable application. Java 25, Spring Boot, JavaFX, SQLite." />
   <meta property="og:url" content="https://lucasstrubel.me/projects/faktura.html" />
   <meta property="og:image" content="https://lucasstrubel.me/assets/faktura/uebersicht-hell.png" />
   <meta property="og:image:width" content="1459" />
@@ -70,12 +70,12 @@
       <!-- Meta -->
       <div class="cs-meta">
         <div class="cs-meta-top">
-          <span class="project-label project-label--case">Software Engineering</span>
+          <span class="project-label project-label--case">Business Rules &amp; Software</span>
         </div>
         <h1 class="cs-title">Faktura</h1>
         <p class="cs-subtitle">From university project to shippable invoicing application</p>
         <div class="cs-tags">
-          <span>Java 21</span>
+          <span>Java 25</span>
           <span>Spring Boot</span>
           <span>JavaFX</span>
           <span>SQLite</span>
@@ -103,6 +103,14 @@
 
       <div class="cs-divider"></div>
 
+      <!-- Summary -->
+      <dl class="cs-glance">
+        <div><dt>Problem</dt><dd>Small businesses need invoices that follow strict rules: unique numbers, unchangeable documents, VAT per rate and, increasingly, e-invoices.</dd></div>
+        <div><dt>My role</dt><dd>In the team project (12 students) I managed the repository and wrote all project documents, from requirements to test report. Since version 2.0 I have been the sole developer, working with Claude Code and for a time with Codex.</dd></div>
+        <div><dt>Result</dt><dd>Complete with version 3.2.0: 232 automated test runs without a failure, EN 16931 e-invoices, Windows installer. Not covered: XRechnung, VAT exemptions and a usability test.</dd></div>
+        <div><dt>Tech</dt><dd>Java 25, Spring Boot, JavaFX, SQLite, Maven, JUnit 5, GitHub Actions</dd></div>
+      </dl>
+
       <div class="cs-body">
 
         <section class="cs-section">
@@ -118,14 +126,15 @@
             Faktura started in the <strong>Software Engineering 1</strong> module at
             <strong>TH Mannheim</strong> (summer semester 2026). Twelve students in four groups
             went through the full V-model process — requirements, specification, design, module
-            testing, acceptance — with each group owning one of the four components. Since the
-            course ended, I have been developing Faktura on my own into a shippable application.
+            testing, acceptance — with each group owning one of the four components. After the
+            course I developed Faktura on my own into a shippable application. The project was
+            completed with version 3.2.0 in December 2026.
           </p>
           <div class="cs-highlight">
             <p>
-              As of version 3.0: around 12,600 lines of Java, 201 automated tests, a coverage
-              gate and SpotBugs enforced in the build, and a Windows installer plus a
-              cross-platform JAR published from a Git tag.
+              As of version 3.2.0: around 15,200 lines of Java including tests, 232 automated test
+              runs, a coverage gate and SpotBugs enforced in the build, and a Windows installer
+              plus a cross-platform JAR published from a Git tag.
             </p>
           </div>
         </section>
@@ -190,7 +199,7 @@
         <section class="cs-section">
           <h2>Approach</h2>
           <p>
-            Twelve phases across two releases. The order was deliberate: the quality baseline came
+            Twelve phases led to versions 2.0 and 3.0, followed by two smaller releases. The order was deliberate: the quality baseline came
             first, so that every later structural change — swapping the persistence layer,
             replacing the entire UI toolkit — had a test suite and static analysis
             <em>underneath</em> it, not beside it.
@@ -198,13 +207,15 @@
           <ul>
             <li><strong>Version 2.0:</strong> quality baseline (validation, logging, CI, JaCoCo, SpotBugs), Spring IoC, SQLite and Flyway behind the existing repository interfaces, a complete JavaFX rebuild, company profile, EN 16931 e-invoicing, and an MSI installer with a tag-driven release workflow.</li>
             <li><strong>Version 3.0:</strong> transactional number assignment, background execution, backups via <code>VACUUM INTO</code>, a new UI with dashboard and dark mode, VAT per tax rate, payment tracking, cancellation invoices, issuer snapshots and a cross-platform JAR.</li>
+            <li><strong>Version 3.1:</strong> fixes from an external review, stored amounts and units per document, stricter checks of the e-invoice XML, faster startup and an installer upgrade test with real data files in every release.</li>
+            <li><strong>Version 3.2:</strong> Java 25, updated dependencies after a security scan, and network monitoring that showed no network activity during a full run of the app.</li>
           </ul>
         </section>
 
         <section class="cs-section">
           <h2>Tech Stack</h2>
           <ul>
-            <li><strong>Java 21</strong> — records for value types, text blocks for readable SQL.</li>
+            <li><strong>Java 25</strong> — records for value types, text blocks for readable SQL.</li>
             <li><strong>Spring Boot</strong> — not for a web server, but for the IoC container, declarative transactions and transaction-bound events.</li>
             <li><strong>JavaFX with AtlantaFX</strong> — desktop rather than browser, because running locally is the product promise.</li>
             <li><strong>SQLite, Spring JDBC and Flyway</strong> — one user, no installation, one file to back up; explicit SQL instead of JPA.</li>
@@ -223,12 +234,12 @@
         <section class="cs-section">
           <h2>Results</h2>
           <ul>
-            <li>201 automated tests, all green — up from 71 at the version 1.0 acceptance.</li>
+            <li>232 automated test runs in version 3.2.0 without a failure, up from 201 in version 3.0 and 71 at the version 1.0 acceptance.</li>
             <li>Coverage gate in the build: 85% of statements and 70% of branches in non-UI code.</li>
-            <li>Zero SpotBugs findings, enforced by the build rather than just reported.</li>
-            <li>Performance as a test: 5,000 customers, 5,000 products and 1,000 documents against the limits in the requirements (startup ≤ 5 s, search ≤ 1 s, PDF ≤ 2 s).</li>
+            <li>SpotBugs as a build gate: no open findings, with each exception justified and limited to a class or method.</li>
+            <li>Performance measured with 5,000 customers, 5,000 products and 1,000 documents: the Windows package starts in about 3 seconds, against a limit of 5 seconds in the requirements.</li>
             <li>Full traceability: every requirement is mapped to the code and the test case that covers it.</li>
-            <li>One-step delivery: a Git tag builds and publishes the Windows installer and the JAR.</li>
+            <li>Gated delivery: a Git tag publishes the Windows installer and the JAR only after the quality, security, performance, platform and installer checks have passed.</li>
           </ul>
         </section>
 
@@ -265,7 +276,7 @@
         </section>
 
         <section class="cs-section">
-          <h2>Built with Claude Code</h2>
+          <h2>Built with Claude Code and Codex</h2>
           <p>
             Version 1.0 and every document from the course — requirements, specification, design
             and test documentation — were written by hand, without AI. Claude Code came in from
@@ -281,18 +292,24 @@
             it needed — context beats the prompt.
           </p>
           <p>
+            From October to December 2026 I also used OpenAI Codex for the review that led to
+            version 3.1. The final release was made with Claude Code only.
+          </p>
+          <p>
             Every change had to clear the same bar — tests, coverage gate, SpotBugs — and anything
             visible was checked by launching the app and looking at it.
           </p>
         </section>
 
         <section class="cs-section">
-          <h2>What's Next</h2>
+          <h2>Limits</h2>
+          <p>The project is complete. These points are deliberately not part of it:</p>
           <ul>
-            <li>A usability test with five people — the only acceptance criterion that code can't prove.</li>
-            <li>The small-business VAT exemption (§ 19 UStG) and other exemptions, with the required notice — the biggest remaining gap, since many freelancers in the target group use it. (They are exempt from <em>issuing</em> e-invoices, but not from receiving them.)</li>
-            <li>Payment reminders.</li>
-            <li>Installer packages for Linux and macOS.</li>
+            <li><strong>No usability test.</strong> The requirements called for five test users. That test did not take place, so ease of use is unproven.</li>
+            <li><strong>No VAT exemptions.</strong> The small-business rule (§ 19 UStG) needs a notice on the invoice that Faktura does not print. This is the biggest gap, since many freelancers in the target group use the rule.</li>
+            <li><strong>No XRechnung.</strong> Faktura exports EN 16931 as CII XML; the XRechnung profile for public authorities is not implemented.</li>
+            <li><strong>No legal certification.</strong> The technical controls follow GoBD principles, but they do not replace a legal review.</li>
+            <li><strong>No payment reminders, and no installers for Linux and macOS.</strong> The JAR runs on both.</li>
           </ul>
         </section>
 
@@ -313,7 +330,7 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
-      <p><span>Designed &amp; built by Lucas Strubel</span> &mdash; <span id="year"></span></p>
+      <p><span>Designed and directed by Lucas Strubel, built with Claude Code</span> &mdash; <span id="year"></span></p>
     </div>
   </footer>
 

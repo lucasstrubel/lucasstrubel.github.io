@@ -40,7 +40,7 @@
 
   // ── Scroll reveal (CSS shows everything at once under prefers-reduced-motion) ──
   var revealEls = document.querySelectorAll(
-    '.section-header, .skill-card, .project-card, .about-grid, .contact-wrapper, .about-highlights, .tools-grid'
+    '.section-header, .skill-card, .project-card, .about-grid, .contact-wrapper, .about-highlights'
   );
 
   // Once faded in, drop the reveal classes: their transform/transition would
