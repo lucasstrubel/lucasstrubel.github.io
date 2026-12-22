@@ -7,3 +7,10 @@ desktop.ini
 .vscode/
 .idea/
 *.swp
+
+# Personal documents: the CV is sent on request and never belongs in this public repo
+*.pdf
+*.doc
+*.docx
+*.odt
+*[Ll]ebenslauf*

@@ -276,8 +276,8 @@
             <li><strong>Zustand with one service interface per channel</strong> — the interface reads only through store selectors, and every channel has a mock. In version 1.1.0, swapping the mock for the real Moodle changed nothing above it.</li>
             <li><strong>Tailwind CSS and shadcn/ui</strong> — components use design tokens only, no hex values; a test checks the minimum contrasts.</li>
             <li><strong>Vitest, Testing Library and Playwright</strong> — unit tests, and end-to-end tests of the core flow with the mouse and with the keyboard only, on desktop and at 390 px.</li>
-            <li><strong>GitHub Actions</strong> — a check gate on every pull request, plus mutation tests with Stryker for the domain logic.</li>
-            <li><strong>Only in version 1.1.0:</strong> zod to validate every Moodle response, an accessibility check with axe against WCAG 2.1 A and AA, CodeQL and a Content Security Policy.</li>
+            <li><strong>GitHub Actions</strong> — a check gate on every pull request, security scans with CodeQL, and mutation tests with Stryker for the domain logic.</li>
+            <li><strong>Only in version 1.1.0:</strong> zod to validate every Moodle response, and an accessibility check with axe against WCAG 2.1 A and AA.</li>
           </ul>
         </section>
 

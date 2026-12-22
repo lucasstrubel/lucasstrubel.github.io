@@ -17,8 +17,8 @@
   <meta property="og:description" content="Local desktop invoicing with EN 16931 e-invoicing, designed around GoBD principles: from a university project at TH Mannheim to a shippable application. Java 25, Spring Boot, JavaFX, SQLite." />
   <meta property="og:url" content="https://lucasstrubel.me/projects/faktura.html" />
   <meta property="og:image" content="https://lucasstrubel.me/assets/faktura/uebersicht-hell.png" />
-  <meta property="og:image:width" content="1459" />
-  <meta property="og:image:height" content="892" />
+  <meta property="og:image:width" content="2880" />
+  <meta property="og:image:height" content="1640" />
   <meta property="og:image:alt" content="Overview of the Faktura invoicing application" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -63,7 +63,7 @@
 
       <!-- Hero image -->
       <div class="cs-hero cs-hero--fit">
-        <img src="../assets/faktura/uebersicht-hell.png" width="1459" height="892" fetchpriority="high"
+        <img src="../assets/faktura/uebersicht-hell.png" width="2880" height="1640" fetchpriority="high"
           alt="Faktura overview showing open and overdue invoices and revenue for the year" />
       </div>
 
@@ -106,7 +106,7 @@
       <!-- Summary -->
       <dl class="cs-glance">
         <div><dt>Problem</dt><dd>Small businesses need invoices that follow strict rules: unique numbers, unchangeable documents, VAT per rate and, increasingly, e-invoices.</dd></div>
-        <div><dt>My role</dt><dd>In the team project (12 students) I managed the repository and wrote all project documents, from requirements to test report. Since version 2.0 I have been the sole developer, working with Claude Code and for a time with Codex.</dd></div>
+        <div><dt>My role</dt><dd>In the team project (12 students) I managed the repository and wrote the project documents, from requirements to test report, with AI as a partner. From version 2.0 on I was the sole developer, working with Claude Code and for a time with Codex.</dd></div>
         <div><dt>Result</dt><dd>Complete with version 3.2.0: 232 automated test runs without a failure, EN 16931 e-invoices, Windows installer. Not covered: XRechnung, VAT exemptions and a usability test.</dd></div>
         <div><dt>Tech</dt><dd>Java 25, Spring Boot, JavaFX, SQLite, Maven, JUnit 5, GitHub Actions</dd></div>
       </dl>
@@ -126,15 +126,15 @@
             Faktura started in the <strong>Software Engineering 1</strong> module at
             <strong>TH Mannheim</strong> (summer semester 2026). Twelve students in four groups
             went through the full V-model process — requirements, specification, design, module
-            testing, acceptance — with each group owning one of the four components. After the
-            course I developed Faktura on my own into a shippable application. The project was
-            completed with version 3.2.0 in December 2026.
+            testing, acceptance and a final presentation — with each group owning one of the four
+            components. After the course I developed Faktura on my own into a shippable application
+            and completed it with version 3.2.0 in December 2026.
           </p>
           <div class="cs-highlight">
             <p>
-              As of version 3.2.0: around 15,200 lines of Java including tests, 232 automated test
-              runs, a coverage gate and SpotBugs enforced in the build, and a Windows installer
-              plus a cross-platform JAR published from a Git tag.
+              Final version 3.2.0: around 15,200 lines of Java including tests, 232 automated
+              test runs, a coverage gate and SpotBugs enforced in the build, and a Windows
+              installer plus a cross-platform JAR published from a Git tag.
             </p>
           </div>
         </section>
@@ -162,8 +162,8 @@
           </ul>
           <p>
             <strong>A project that passed acceptance is not yet a product.</strong> Version 1.0
-            passed — every mandatory requirement implemented, 71 of 71 module tests green. It still
-            wasn't shippable:
+            was accepted — every mandatory requirement implemented, 71 of 71 module tests green. It
+            still wasn't shippable:
           </p>
           <ul>
             <li>Data lived in JSON files that were rewritten in full on every change.</li>
@@ -188,7 +188,7 @@
             <li><strong>The UI only sees data that survived the commit.</strong> Change events are delivered after commit, so a rollback never leaves the UI showing a record that doesn't exist. Anything slow runs in the background.</li>
           </ul>
           <figure class="cs-figure">
-            <img src="../assets/faktura/belege-dunkel.png" width="1459" height="892" alt="Faktura documents view in dark mode" loading="lazy" />
+            <img src="../assets/faktura/belege-dunkel.png" width="2880" height="1640" alt="Faktura documents view in dark mode" loading="lazy" />
             <figcaption>
               Documents as master-detail in dark mode. Actions follow the status: this invoice is
               paid, so <em>Send</em>, <em>Mark as paid</em> and <em>Cancel</em> are disabled.
@@ -199,7 +199,8 @@
         <section class="cs-section">
           <h2>Approach</h2>
           <p>
-            Twelve phases led to versions 2.0 and 3.0, followed by two smaller releases. The order was deliberate: the quality baseline came
+            Twelve phases up to version 3.0, then two releases to harden and finish it. The order
+            was deliberate: the quality baseline came
             first, so that every later structural change — swapping the persistence layer,
             replacing the entire UI toolkit — had a test suite and static analysis
             <em>underneath</em> it, not beside it.
@@ -207,8 +208,8 @@
           <ul>
             <li><strong>Version 2.0:</strong> quality baseline (validation, logging, CI, JaCoCo, SpotBugs), Spring IoC, SQLite and Flyway behind the existing repository interfaces, a complete JavaFX rebuild, company profile, EN 16931 e-invoicing, and an MSI installer with a tag-driven release workflow.</li>
             <li><strong>Version 3.0:</strong> transactional number assignment, background execution, backups via <code>VACUUM INTO</code>, a new UI with dashboard and dark mode, VAT per tax rate, payment tracking, cancellation invoices, issuer snapshots and a cross-platform JAR.</li>
-            <li><strong>Version 3.1:</strong> fixes from an external review, stored amounts and units per document, stricter checks of the e-invoice XML, faster startup and an installer upgrade test with real data files in every release.</li>
-            <li><strong>Version 3.2:</strong> Java 25, updated dependencies after a security scan, and network monitoring that showed no network activity during a full run of the app.</li>
+            <li><strong>Version 3.1:</strong> stored amounts and units per document, schema and Schematron validation for every e-invoice, verified backups with a trial run before each database upgrade, startup under five seconds, and an installer upgrade test with real data in every release.</li>
+            <li><strong>Version 3.2:</strong> Java 25, a security update for the bundled SQLite, and network monitoring that showed no traffic during a full usage run.</li>
           </ul>
         </section>
 
@@ -223,7 +224,7 @@
             <li><strong>Maven, JUnit 5, JaCoCo, SpotBugs, GitHub Actions, jpackage</strong> — build, quality assurance and delivery.</li>
           </ul>
           <figure class="cs-figure">
-            <img src="../assets/faktura/rechnung-pdf.webp" width="909" height="720" alt="Invoice PDF generated by Faktura" loading="lazy" />
+            <img src="../assets/faktura/rechnung-pdf.webp" width="1323" height="940" alt="Invoice PDF generated by Faktura" loading="lazy" />
             <figcaption>
               Invoice as PDF, with the tax number in the letterhead and VAT per tax rate. All data
               shown is made-up demo data.
@@ -234,12 +235,12 @@
         <section class="cs-section">
           <h2>Results</h2>
           <ul>
-            <li>232 automated test runs in version 3.2.0 without a failure, up from 201 in version 3.0 and 71 at the version 1.0 acceptance.</li>
+            <li>232 automated test runs without a failure — up from 71 at the version 1.0 acceptance.</li>
             <li>Coverage gate in the build: 85% of statements and 70% of branches in non-UI code.</li>
-            <li>SpotBugs as a build gate: no open findings, with each exception justified and limited to a class or method.</li>
-            <li>Performance measured with 5,000 customers, 5,000 products and 1,000 documents: the Windows package starts in about 3 seconds, against a limit of 5 seconds in the requirements.</li>
-            <li>Full traceability: every requirement is mapped to the code and the test case that covers it.</li>
-            <li>Gated delivery: a Git tag publishes the Windows installer and the JAR only after the quality, security, performance, platform and installer checks have passed.</li>
+            <li>Zero SpotBugs findings, enforced by the build rather than just reported.</li>
+            <li>Performance as a test: 5,000 customers, 5,000 products and 1,000 documents against the limits in the requirements (startup ≤ 5 s, search ≤ 1 s, PDF ≤ 2 s). The Windows package starts in about 2.8 s.</li>
+            <li>Traceability: requirements are mapped to code and evidence, and the matrix says where evidence is missing.</li>
+            <li>One-step delivery: a Git tag builds and publishes the Windows installer and the JAR.</li>
           </ul>
         </section>
 
@@ -276,24 +277,26 @@
         </section>
 
         <section class="cs-section">
-          <h2>Built with Claude Code and Codex</h2>
+          <h2>AI as a Partner</h2>
           <p>
-            Version 1.0 and every document from the course — requirements, specification, design
-            and test documentation — were written by hand, without AI. Claude Code came in from
-            version 2.0 onwards, as a tool for the further development. It took on the mechanical
-            bulk — package-wide refactorings, scaffolding for repositories, services and tests, and
-            UML sources. The decisions were mine: which rules are invariants, that number assignment
+            AI was a partner in Faktura from the start, including the course project. For version
+            1.0 it drafted parts of the requirements, the specification and the test plan, and
+            produced code scaffolding, the CSV export and UML sources. Our final presentation had a
+            slide on where that helped and where it fell short. The lesson we took from it: check AI
+            output more deliberately, above all in business logic.
+          </p>
+          <p>
+            From version 2.0 onwards I worked with Claude Code, and for the review behind version
+            3.1 also with OpenAI Codex. They took on the mechanical bulk — package-wide
+            refactorings, scaffolding for repositories, services and tests, the systematic search
+            for bugs. The decisions were mine: which rules are invariants, that number assignment
             belongs inside the transaction, what stays from version 1.0, and whether a change was
             really finished.
           </p>
           <p>
             That it worked so well had a clear reason: the requirements, the specification and the
-            test cases already existed, carefully written by hand. They gave the model the context
-            it needed — context beats the prompt.
-          </p>
-          <p>
-            From October to December 2026 I also used OpenAI Codex for the review that led to
-            version 3.1. The final release was made with Claude Code only.
+            test cases already existed when the rebuild began. They gave the model the context it
+            needed — context beats the prompt.
           </p>
           <p>
             Every change had to clear the same bar — tests, coverage gate, SpotBugs — and anything
@@ -302,14 +305,15 @@
         </section>
 
         <section class="cs-section">
-          <h2>Limits</h2>
-          <p>The project is complete. These points are deliberately not part of it:</p>
+          <h2>Limits of the Finished Project</h2>
+          <p>Faktura is complete with version 3.2.0. These points are not part of it:</p>
           <ul>
-            <li><strong>No usability test.</strong> The requirements called for five test users. That test did not take place, so ease of use is unproven.</li>
-            <li><strong>No VAT exemptions.</strong> The small-business rule (§ 19 UStG) needs a notice on the invoice that Faktura does not print. This is the biggest gap, since many freelancers in the target group use the rule.</li>
+            <li><strong>No usability test.</strong> A test with five people was specified but never carried out, so that criterion remains unproven.</li>
+            <li><strong>No VAT exemptions.</strong> The small-business rule (§ 19 UStG) and other exemptions need a notice on the invoice that Faktura does not print. This is the biggest gap, since many freelancers in the target group use the rule. (They are exempt from <em>issuing</em> e-invoices, but not from receiving them.)</li>
             <li><strong>No XRechnung.</strong> Faktura exports EN 16931 as CII XML; the XRechnung profile for public authorities is not implemented.</li>
-            <li><strong>No legal certification.</strong> The technical controls follow GoBD principles, but they do not replace a legal review.</li>
-            <li><strong>No payment reminders, and no installers for Linux and macOS.</strong> The JAR runs on both.</li>
+            <li><strong>No fractional quantities.</strong> Documents only take whole numbers, so 1.5 hours can't be billed as such.</li>
+            <li><strong>No legal review.</strong> The technical rules follow GoBD principles, but nobody has assessed Faktura for legal compliance.</li>
+            <li><strong>Also missing:</strong> payment reminders, automatic PDF attachments when sending by email, and installer packages for Linux and macOS, where the JAR runs instead.</li>
           </ul>
         </section>
 
