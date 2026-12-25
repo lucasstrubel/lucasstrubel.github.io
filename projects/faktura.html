@@ -107,7 +107,7 @@
       <dl class="cs-glance">
         <div><dt>Problem</dt><dd>Small businesses need invoices that follow strict rules: unique numbers, unchangeable documents, VAT per rate and, increasingly, e-invoices.</dd></div>
         <div><dt>My role</dt><dd>In the team project (12 students) I managed the repository and wrote the project documents, from requirements to test report, with AI as a partner. From version 2.0 on I was the sole developer, working with Claude Code and for a time with Codex.</dd></div>
-        <div><dt>Result</dt><dd>Complete with version 3.2.0: 232 automated test runs without a failure, EN 16931 e-invoices, Windows installer. Not covered: XRechnung, VAT exemptions and a usability test.</dd></div>
+        <div><dt>Result</dt><dd>Version 3.3.0: 281 automated test runs without a failure, EN 16931 e-invoices, Windows installer. Not covered: XRechnung, tax-free sales abroad and a usability test.</dd></div>
         <div><dt>Tech</dt><dd>Java 25, Spring Boot, JavaFX, SQLite, Maven, JUnit 5, GitHub Actions</dd></div>
       </dl>
 
@@ -127,12 +127,12 @@
             <strong>TH Mannheim</strong> (summer semester 2026). Twelve students in four groups
             went through the full V-model process — requirements, specification, design, module
             testing, acceptance and a final presentation — with each group owning one of the four
-            components. After the course I developed Faktura on my own into a shippable application
-            and completed it with version 3.2.0 in December 2026.
+            components. After the course I developed Faktura on my own into a shippable
+            application, now at version 3.3.0.
           </p>
           <div class="cs-highlight">
             <p>
-              Final version 3.2.0: around 15,200 lines of Java including tests, 232 automated
+              Version 3.3.0: around 17,800 lines of Java including tests, 281 automated
               test runs, a coverage gate and SpotBugs enforced in the build, and a Windows
               installer plus a cross-platform JAR published from a Git tag.
             </p>
@@ -190,8 +190,9 @@
           <figure class="cs-figure">
             <img src="../assets/faktura/belege-dunkel.png" width="2880" height="1640" alt="Faktura documents view in dark mode" loading="lazy" />
             <figcaption>
-              Documents as master-detail in dark mode. Actions follow the status: this invoice is
-              paid, so <em>Send</em>, <em>Mark as paid</em> and <em>Cancel</em> are disabled.
+              Documents as master-detail in dark mode. Actions follow the status: this quote is a
+              draft, so it can be edited, continued, sent or cancelled; only <em>Mark as paid</em>
+              is reserved for invoices.
             </figcaption>
           </figure>
         </section>
@@ -199,17 +200,17 @@
         <section class="cs-section">
           <h2>Approach</h2>
           <p>
-            Twelve phases up to version 3.0, then two releases to harden and finish it. The order
-            was deliberate: the quality baseline came
-            first, so that every later structural change — swapping the persistence layer,
-            replacing the entire UI toolkit — had a test suite and static analysis
-            <em>underneath</em> it, not beside it.
+            Twelve phases up to version 3.0, then three releases to harden it. The order was
+            deliberate: the quality baseline came first, so that every later structural change —
+            swapping the persistence layer, replacing the entire UI toolkit — had a test suite and
+            static analysis <em>underneath</em> it, not beside it.
           </p>
           <ul>
             <li><strong>Version 2.0:</strong> quality baseline (validation, logging, CI, JaCoCo, SpotBugs), Spring IoC, SQLite and Flyway behind the existing repository interfaces, a complete JavaFX rebuild, company profile, EN 16931 e-invoicing, and an MSI installer with a tag-driven release workflow.</li>
             <li><strong>Version 3.0:</strong> transactional number assignment, background execution, backups via <code>VACUUM INTO</code>, a new UI with dashboard and dark mode, VAT per tax rate, payment tracking, cancellation invoices, issuer snapshots and a cross-platform JAR.</li>
-            <li><strong>Version 3.1:</strong> stored amounts and units per document, schema and Schematron validation for every e-invoice, verified backups with a trial run before each database upgrade, startup under five seconds, and an installer upgrade test with real data in every release.</li>
+            <li><strong>Version 3.1:</strong> stored amounts and units per document, schema and Schematron validation for every e-invoice, verified backups with a trial run before each database upgrade, startup under five seconds, and an installer upgrade test with existing data in every release.</li>
             <li><strong>Version 3.2:</strong> Java 25, a security update for the bundled SQLite, and network monitoring that showed no traffic during a full usage run.</li>
+            <li><strong>Version 3.3:</strong> seven gaps found in a review of 3.2.0, including editable drafts, a safeguard against invoicing a delivery note twice, customers abroad and a stated reason for 0% VAT.</li>
           </ul>
         </section>
 
@@ -235,10 +236,10 @@
         <section class="cs-section">
           <h2>Results</h2>
           <ul>
-            <li>232 automated test runs without a failure — up from 71 at the version 1.0 acceptance.</li>
-            <li>Coverage gate in the build: 85% of statements and 70% of branches in non-UI code.</li>
+            <li>281 automated test runs without a failure — up from 71 at the version 1.0 acceptance.</li>
+            <li>Coverage gate in the build: 87% of statements and 74% of branches in non-UI code.</li>
             <li>Zero SpotBugs findings, enforced by the build rather than just reported.</li>
-            <li>Performance as a test: 5,000 customers, 5,000 products and 1,000 documents against the limits in the requirements (startup ≤ 5 s, search ≤ 1 s, PDF ≤ 2 s). The Windows package starts in about 2.8 s.</li>
+            <li>Performance as a test: 5,000 customers, 5,000 products and 1,000 documents against the limits in the requirements (startup ≤ 5 s, search ≤ 1 s, PDF ≤ 2 s). The Windows package starts in about 2.8 s, measured with version 3.2.0.</li>
             <li>Traceability: requirements are mapped to code and evidence, and the matrix says where evidence is missing.</li>
             <li>One-step delivery: a Git tag builds and publishes the Windows installer and the JAR.</li>
           </ul>
@@ -287,11 +288,12 @@
           </p>
           <p>
             From version 2.0 onwards I worked with Claude Code, and for the review behind version
-            3.1 also with OpenAI Codex. They took on the mechanical bulk — package-wide
-            refactorings, scaffolding for repositories, services and tests, the systematic search
-            for bugs. The decisions were mine: which rules are invariants, that number assignment
-            belongs inside the transaction, what stays from version 1.0, and whether a change was
-            really finished.
+            3.1 also with OpenAI Codex. Version 3.3 started with a Claude Code review of the
+            finished 3.2.0. It found seven gaps in the business rules that 232 passing test runs had
+            not shown. The tools took on the mechanical bulk — package-wide refactorings,
+            scaffolding for repositories, services and tests, the systematic search for bugs. The
+            decisions were mine: which rules are invariants, that number assignment belongs inside
+            the transaction, what stays from version 1.0, and whether a change was really finished.
           </p>
           <p>
             That it worked so well had a clear reason: the requirements, the specification and the
@@ -305,11 +307,11 @@
         </section>
 
         <section class="cs-section">
-          <h2>Limits of the Finished Project</h2>
-          <p>Faktura is complete with version 3.2.0. These points are not part of it:</p>
+          <h2>Limits</h2>
+          <p>These points are not part of version 3.3.0:</p>
           <ul>
             <li><strong>No usability test.</strong> A test with five people was specified but never carried out, so that criterion remains unproven.</li>
-            <li><strong>No VAT exemptions.</strong> The small-business rule (§ 19 UStG) and other exemptions need a notice on the invoice that Faktura does not print. This is the biggest gap, since many freelancers in the target group use the rule. (They are exempt from <em>issuing</em> e-invoices, but not from receiving them.)</li>
+            <li><strong>No tax-free sales abroad.</strong> Reverse charge, intra-community supplies and exports are not covered; Faktura charges German VAT to customers abroad too. The small-business rule (§ 19 UStG) is supported, but the reason is set per product, not once for the company.</li>
             <li><strong>No XRechnung.</strong> Faktura exports EN 16931 as CII XML; the XRechnung profile for public authorities is not implemented.</li>
             <li><strong>No fractional quantities.</strong> Documents only take whole numbers, so 1.5 hours can't be billed as such.</li>
             <li><strong>No legal review.</strong> The technical rules follow GoBD principles, but nobody has assessed Faktura for legal compliance.</li>
