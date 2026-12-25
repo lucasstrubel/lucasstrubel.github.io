@@ -13,7 +13,6 @@ A personal portfolio in HTML, CSS, and vanilla JavaScript — without frameworks
 - **Scroll animations** — IntersectionObserver reveals with staggered card entrances
 - **Active nav highlight** — nav link updates automatically as you scroll through sections
 - **Project case studies** — detail pages under `projects/`: [Faktura](https://lucasstrubel.me/projects/faktura.html), [StudiCompass](https://lucasstrubel.me/projects/studicompass.html) and a case study of [this website itself](https://lucasstrubel.me/projects/portfolio.html) — review, security, accessibility and the custom domain setup
-- **English and German** — the homepage and the privacy notice exist as separate pages per language, linked by a DE/EN toggle and `hreflang`; the case studies are in English
 - **Dynamic footer** — current year injected via JavaScript
 - **Self-hosted fonts** — Inter + Space Grotesk served from `assets/fonts/` as variable woff2, so no visitor data goes to Google (GDPR)
 - **Link previews & SEO** — English meta description and Open Graph tags with a dedicated preview image, canonical URLs, `sitemap.xml`, `robots.txt` and JSON-LD structured data
