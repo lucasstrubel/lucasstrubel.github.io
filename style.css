@@ -626,9 +626,7 @@ ul { list-style: none; }
   transform: translateY(-4px);
   box-shadow: 0 12px 28px rgba(0,0,0,0.25);
 }
-.tool-tile img,
-.tool-tile svg { width: 32px; height: 32px; }
-.tool-tile--generic svg { color: var(--accent-2); }
+.tool-tile img { width: 32px; height: 32px; }
 /* The dark Codex mark would vanish on the dark card */
 .tool-tile--mono img { filter: brightness(0) invert(0.9); }
 [data-theme="light"] .tool-tile--mono img { filter: none; }
@@ -897,7 +895,7 @@ ul { list-style: none; }
   /* Four icons per row on phones */
   .tools-grid { max-width: 244px; margin: 0 auto; gap: 12px; }
   .tool-tile { width: 52px; height: 52px; }
-  .tool-tile img, .tool-tile svg { width: 26px; height: 26px; }
+  .tool-tile img { width: 26px; height: 26px; }
 
   .hero { gap: 32px; }
   /* Keeps all three buttons on one line on common phone widths */
