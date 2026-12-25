@@ -80,7 +80,7 @@ html:not(.theme-ready) * { transition: none !important; }
 }
 /* In light mode the hero and contact CTAs use the quieter ghost / outline looks */
 [data-theme="light"] .hero-actions .btn-primary,
-[data-theme="light"] .contact-actions .btn-primary {
+[data-theme="light"] .contact-wrapper > .btn-primary {
   background: transparent;
   box-shadow: none;
 }
@@ -88,7 +88,7 @@ html:not(.theme-ready) * { transition: none !important; }
   color: var(--text);
   border: 1px solid var(--border);
 }
-[data-theme="light"] .contact-actions .btn-primary {
+[data-theme="light"] .contact-wrapper > .btn-primary {
   color: var(--accent-2);
   border: 1px solid var(--accent-2);
 }
@@ -97,7 +97,7 @@ html:not(.theme-ready) * { transition: none !important; }
   border-color: rgba(var(--accent-rgb),0.3);
   box-shadow: none;
 }
-[data-theme="light"] .contact-actions .btn-primary:hover {
+[data-theme="light"] .contact-wrapper > .btn-primary:hover {
   background: rgba(var(--accent-rgb),0.1);
   box-shadow: none;
 }
@@ -778,12 +778,8 @@ ul { list-style: none; }
 }
 
 /* ── Contact ── */
-.contact-actions {
+.contact-wrapper > .btn-primary {
   align-self: center;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
 }
 
 .contact-wrapper {
