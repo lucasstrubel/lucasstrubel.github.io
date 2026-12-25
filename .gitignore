@@ -8,9 +8,11 @@ desktop.ini
 .idea/
 *.swp
 
-# Personal documents: the CV is sent on request and never belongs in this public repo
+# Personal documents: the full CV is sent by email and never belongs in this public repo
 *.pdf
 *.doc
 *.docx
 *.odt
 *[Ll]ebenslauf*
+# Exception: the reduced public CV, without phone number, date of birth and town
+!/assets/cv-lucas-strubel-de.pdf

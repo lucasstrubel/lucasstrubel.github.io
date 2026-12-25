@@ -12,6 +12,9 @@
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="canonical" href="https://lucasstrubel.me/" />
+  <link rel="alternate" hreflang="en" href="https://lucasstrubel.me/" />
+  <link rel="alternate" hreflang="de" href="https://lucasstrubel.me/de/" />
+  <link rel="alternate" hreflang="x-default" href="https://lucasstrubel.me/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Lucas Strubel" />
   <meta property="og:title" content="Lucas Strubel — Portfolio" />
@@ -22,6 +25,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Lucas Strubel — Business Informatics Student · lucasstrubel.me" />
   <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="de_DE" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -60,6 +64,7 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav-actions">
+      <a class="lang-toggle" href="de/" hreflang="de" lang="de" aria-label="Deutsche Version">DE</a>
       <button class="theme-toggle" id="themeToggle" aria-label="Switch color theme">
         <svg class="icon-moon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
@@ -102,6 +107,7 @@
       <div class="hero-actions">
         <a href="#projects" class="btn btn-primary">View Projects</a>
         <a href="#contact" class="btn btn-ghost">Contact</a>
+        <a href="assets/cv-lucas-strubel-de.pdf" class="btn btn-ghost" type="application/pdf">CV (PDF, German)</a>
       </div>
       <div class="hero-socials">
         <a href="https://github.com/lucasstrubel" target="_blank" rel="noopener" aria-label="GitHub">
@@ -160,7 +166,7 @@
             <li class="about-highlight">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /><line x1="2" y1="13" x2="22" y2="13" /></svg>
               <h3>Work &amp; Sport</h3>
-              <p>Self-employed fitness and competition coach, 2016–2025. German champion and junior world champion in powerlifting, 2017.</p>
+              <p>Self-employed fitness and competition coach, 2016–2025. German junior champion and junior world champion in powerlifting, 2017.</p>
             </li>
           </ul>
         </div>
@@ -342,7 +348,7 @@
       </div>
       <div class="contact-wrapper">
         <div class="contact-text">
-          <p>I'm looking for working student positions and internships in business and process analysis, requirements and software engineering, in the Rhine-Neckar region or remote. I'm also interested in data analysis and am taking a data management course with SQL this semester. I speak German (native) and English (business fluent). I'm happy to send my CV on request.</p>
+          <p>I'm looking for working student positions and internships in business and process analysis, requirements and software engineering, in the Rhine-Neckar region or remote. I'm also interested in data analysis and am taking a data management course with SQL this semester. I speak German (native) and English (business fluent). My <a href="assets/cv-lucas-strubel-de.pdf" type="application/pdf">CV (PDF, German)</a> is available here; I'm happy to send the full version by email.</p>
           <div class="contact-info">
             <a href="mailto:lucas.strubel.business@gmail.com" class="contact-item">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -386,6 +392,7 @@
   <footer class="footer">
     <div class="container">
       <p><span>Designed and directed by Lucas Strubel, built with Claude Code</span> &mdash; <span id="year"></span></p>
+      <p class="footer-links"><a href="privacy.html">Privacy</a></p>
     </div>
   </footer>
 
