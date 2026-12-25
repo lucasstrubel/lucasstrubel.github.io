@@ -4,7 +4,7 @@ Live site: [lucasstrubel.me](https://lucasstrubel.me)
 
 ## About this project
 
-A personal portfolio in HTML, CSS, and vanilla JavaScript — without frameworks, templates or a build step. My goal was a modern, fully responsive site that stays close to the fundamentals. Most of the code was written with Claude Code under my direction; the decisions and the checking of every change were mine. The [case study](https://lucasstrubel.me/projects/portfolio.html) describes how.
+A personal portfolio in HTML, CSS, and vanilla JavaScript — without frameworks, templates or a build step. My goal was a modern, fully responsive site that stays close to the fundamentals. Most of the code was written with Claude Code under my direction; the decisions and the checking of every change were mine.
 
 ## What's inside
 
@@ -12,8 +12,7 @@ A personal portfolio in HTML, CSS, and vanilla JavaScript — without frameworks
 - **Light / dark mode** — toggle in the nav bar; respects `prefers-color-scheme` on first visit and persists the choice via `localStorage`
 - **Scroll animations** — IntersectionObserver reveals with staggered card entrances
 - **Active nav highlight** — nav link updates automatically as you scroll through sections
-- **Project case studies** — detail pages under `projects/`: [Faktura](https://lucasstrubel.me/projects/faktura.html), [StudiCompass](https://lucasstrubel.me/projects/studicompass.html) and a case study of [this website itself](https://lucasstrubel.me/projects/portfolio.html) — review, security, accessibility and the custom domain setup
-- **Dynamic footer** — current year injected via JavaScript
+- **Project case studies** — detail pages under `projects/`: [Faktura](https://lucasstrubel.me/projects/faktura.html) and [StudiCompass](https://lucasstrubel.me/projects/studicompass.html)
 - **Self-hosted fonts** — Inter + Space Grotesk served from `assets/fonts/` as variable woff2, so no visitor data goes to Google (GDPR)
 - **Link previews & SEO** — English meta description and Open Graph tags with a dedicated preview image, canonical URLs, `sitemap.xml`, `robots.txt` and JSON-LD structured data
 - **Accessible cards** — project cards are real links (stretched-link pattern), reachable by keyboard with a visible focus ring
