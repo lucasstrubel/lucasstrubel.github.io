@@ -110,8 +110,8 @@
       <!-- Summary -->
       <dl class="cs-glance">
         <div><dt>Problem</dt><dd>Students withdraw from an exam without seeing what it means for later semesters and their graduation date.</dd></div>
-        <div><dt>My role</dt><dd>Led development and turned the examination regulations into testable rules. Interviews, survey, persona and concept were teamwork (4 students). On my own: the Moodle connection after the exam.</dd></div>
-        <div><dt>Result</dt><dd>Presented and passed in November 2026. Research corrected our starting assumption: students don't miss deadlines, they lack an overview. Not tested with outside users yet.</dd></div>
+        <div><dt>My role</dt><dd>Designed and built the prototype on my own, using Claude Code, and turned the examination regulations into testable rules. Ideation, interviews, survey, persona, concept and team test were teamwork (4 students).</dd></div>
+        <div><dt>Result</dt><dd>Presented and passed in November 2026. Research corrected our starting assumption: students don't miss deadlines, they lack an overview. Not tested with outside users.</dd></div>
         <div><dt>Tech</dt><dd>User interviews, persona, story map; TypeScript, React, Vitest, Playwright; code mostly written by Claude Code</dd></div>
       </dl>
 
@@ -129,16 +129,17 @@
           <p>
             It was created in the <strong>Software Engineering 2</strong> module at
             <strong>TH Mannheim</strong> (winter semester 2026/27) as a project of a group of four.
-            Research and concept were teamwork: interviews, survey, persona and story map came out
-            of the group. I built the prototype with Claude Code.
+            Ideation, research and concept were teamwork: interviews, survey, persona and story map
+            came out of the group, and all four of us tested the prototype. I designed and built it
+            on my own, with Claude Code.
           </p>
           <p>
             <strong>Two versions exist.</strong> The live demo and the <code>main</code> branch show
-            the prototype as presented (1.0.0): all university systems are simulated, and it runs in
-            the browser without a login. After the exam I connected it to Moodle and added a local
-            bridge for university mail on my own. That work is archived as
-            <a href="https://github.com/lucasstrubel/studicompass/tree/v1.1.0" target="_blank" rel="noopener">version 1.1.0</a>. The second half of the
-            module continues from the presented version, so the connection is not part of the demo.
+            the finished prototype: the version presented in November plus fixes, more tests, and
+            architecture and security documentation. All university systems are simulated, and it
+            runs in the browser without a login.
+            <a href="https://github.com/lucasstrubel/studicompass/tree/v1.1.0" target="_blank" rel="noopener">Version 1.1.0</a> is an archived experiment with Moodle and university mail that I
+            decided not to continue.
           </p>
           <div class="cs-highlight">
             <p>
@@ -221,17 +222,17 @@
         </section>
 
         <section class="cs-section">
-          <h2>Connecting Moodle (Version 1.1.0)</h2>
+          <h2>Experiment: Connecting Moodle (Version 1.1.0)</h2>
           <p>
             The feedback after the presentation raised the next question: does the concept hold up
-            with a real interface, and can Moodle serve as the backend? I answered it on my own after
+            with a real interface, and can Moodle serve as the backend? I explored it on my own after
             the exam — first a spike, then small steps, each decision recorded as an architecture
             decision record. This section describes the archived
             <a href="https://github.com/lucasstrubel/studicompass/tree/v1.1.0" target="_blank" rel="noopener">version 1.1.0</a>, not the live demo.
           </p>
           <ul>
             <li><strong>Own sandbox instead of the university's Moodle.</strong> A Moodle with sample courses in Docker: there I can play the lecturer, test automatically, and it holds no real people's data.</li>
-            <li><strong>No server of its own.</strong> The browser calls Moodle's web services directly; everything the prototype needs is readable with a student's access token.</li>
+            <li><strong>No server of its own.</strong> The browser calls Moodle's web services directly. In my sandbox, a student's access token was enough to read everything the prototype needs. By default, Moodle doesn't let students create such a token themselves, so real use would depend on the university.</li>
             <li><strong>“New in Moodle”.</strong> When a lecturer uploads a file, Moodle reports exactly that change — the prototype shows it at the module, in the inbox and on the bell.</li>
             <li><strong>Suggest, don't decide.</strong> Moodle knows whether an assignment was submitted, not whether it counts as a coursework requirement. So the prototype suggests the status and the student confirms it — the same rule as in the concept: inform, don't steer.</li>
           </ul>
@@ -266,6 +267,26 @@
               confirmed by hand.
             </figcaption>
           </figure>
+          <p>
+            <strong>Why I stopped there.</strong> In December 2026 I decided against a real
+            connection: access depends on the university, and handling passwords and personal data
+            was out of proportion for a prototype. The reasons are recorded in
+            <a href="https://github.com/lucasstrubel/studicompass/blob/main/docs/adr/0010-moodle-schluessel.md" target="_blank" rel="noopener">decision record 0010</a> (in German).
+          </p>
+        </section>
+
+        <section class="cs-section">
+          <h2>Architecture, Testing and Security</h2>
+          <p>
+            The second half of the module was about building the system right. I wrote
+            these documents on my own, and the group used them as the basis for its joint submission.
+            They are public in the repository (in German):
+          </p>
+          <ul>
+            <li><strong><a href="https://github.com/lucasstrubel/studicompass/blob/main/docs/architektur/arc42.md" target="_blank" rel="noopener">Architecture documentation</a></strong> following arc42, with <a href="https://github.com/lucasstrubel/studicompass/blob/main/docs/adr/README.md" target="_blank" rel="noopener">decision records</a> that also cover what I decided against.</li>
+            <li><strong><a href="https://github.com/lucasstrubel/studicompass/blob/main/docs/testkonzept.md" target="_blank" rel="noopener">Test concept</a></strong> — what is tested at which level, with test cases derived from the examination regulations. It also names the release criterion that was not met: the usability test.</li>
+            <li><strong><a href="https://github.com/lucasstrubel/studicompass/blob/main/docs/sicherheit/bedrohungsanalyse.md" target="_blank" rel="noopener">Threat analysis</a></strong> of the Moodle connection, and a <a href="https://github.com/lucasstrubel/studicompass/blob/main/docs/sicherheit/sicherheitskonzept.md" target="_blank" rel="noopener">security concept</a> for the prototype.</li>
+          </ul>
         </section>
 
         <section class="cs-section">
@@ -324,15 +345,14 @@
         <section class="cs-section">
           <h2>Status and Limits</h2>
           <p>
-            The prototype continues in the second half of the module, with a focus on architecture
-            and testing. Version 1.1.0 answered the question from the presentation: the concept holds
-            up with a real Moodle interface. What remains open is the question only outsiders can answer — whether students who don't know the prototype
-            make better decisions with the consequence check.
+            The project was completed in December 2026. Version 1.1.0 showed that the connection works
+            technically in a sandbox, not that students could use it with their university's Moodle.
+            Whether the consequence check leads to better decisions remains untested.
           </p>
           <ul>
-            <li><strong>Only the team tested.</strong> A usability test with independent students has not taken place yet, and nothing was measured.</li>
+            <li><strong>Only the team tested.</strong> A usability test with independent students was prepared but not carried out, and nothing was measured.</li>
             <li><strong>Small sample.</strong> Five interviews and eight survey responses show tendencies, not representative results.</li>
-            <li><strong>No real interfaces in the demo.</strong> Exam portal, Moodle, mail and website are simulated. The Moodle connection in version 1.1.0 was tested against my own sandbox; whether a university's Moodle grants access is up to the university.</li>
+            <li><strong>No real interfaces in the demo.</strong> Exam portal, Moodle, mail and website are simulated. The Moodle connection in version 1.1.0 was only tested against my own sandbox.</li>
             <li><strong>The assistant is not a language model.</strong> It matches questions to a prepared catalogue.</li>
           </ul>
           <p>
