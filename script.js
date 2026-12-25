@@ -1,9 +1,5 @@
 // Shared by every page. Homepage-only features check that their elements exist.
 (function () {
-  // ── Year ──
-  var year = document.getElementById('year');
-  if (year) year.textContent = new Date().getFullYear();
-
   // ── Scrolled nav (homepage only; subpages start with a solid nav) ──
   var nav = document.getElementById('nav');
   if (nav && document.getElementById('hero')) {
@@ -40,7 +36,7 @@
 
   // ── Scroll reveal (CSS shows everything at once under prefers-reduced-motion) ──
   var revealEls = document.querySelectorAll(
-    '.section-header, .skill-card, .project-card, .about-grid, .contact-wrapper, .about-highlights'
+    '.section-header, .skill-card, .tools-title, .tools-grid, .project-card, .about-grid, .contact-wrapper, .about-highlights'
   );
 
   // Once faded in, drop the reveal classes: their transform/transition would
