@@ -629,7 +629,7 @@ ul { list-style: none; }
 .tool-tile img,
 .tool-tile svg { width: 32px; height: 32px; }
 .tool-tile--generic svg { color: var(--accent-2); }
-/* Dark brand marks (GitHub, Codex) would vanish on the dark card */
+/* The dark Codex mark would vanish on the dark card */
 .tool-tile--mono img { filter: brightness(0) invert(0.9); }
 [data-theme="light"] .tool-tile--mono img { filter: none; }
 
@@ -673,6 +673,8 @@ ul { list-style: none; }
   object-fit: cover;
   object-position: left top;
 }
+/* Keeps the chart and its time axis in view when the image is cropped */
+.project-media--chart img { object-position: left bottom; }
 .project-main {
   flex: 1;
   min-width: 0;
@@ -892,9 +894,9 @@ ul { list-style: none; }
 
   .about-highlights { grid-template-columns: 1fr; gap: 12px; }
   .skills-grid { grid-template-columns: 1fr; }
-  /* Five icons per row on phones */
-  .tools-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 52px)); gap: 12px; }
-  .tool-tile { width: 100%; height: 52px; }
+  /* Four icons per row on phones */
+  .tools-grid { max-width: 244px; margin: 0 auto; gap: 12px; }
+  .tool-tile { width: 52px; height: 52px; }
   .tool-tile img, .tool-tile svg { width: 26px; height: 26px; }
 
   .hero { gap: 32px; }
